@@ -1,273 +1,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BEAST MCMC Run-Time Estimator</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BEAST MCMC Run-Time Estimator</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #b6bee3;
-            color: #d1d4e4;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 12px;
-        }
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			background: #b6bee3;
+			color: #d1d4e4;
+			min-height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			padding: 12px;
+		}
 
-        .container {
-            width: 100%;
-            max-width: 360px;
-            background: #7783ae;
-            border-radius: 8px;
-            padding: 20px;
-            border: 1px solid #475569;
-        }
+		.container {
+			width: 100%;
+			max-width: 360px;
+			background: #7783ae;
+			border-radius: 8px;
+			padding: 20px;
+			border: 1px solid #475569;
+		}
 
-        .header {
-            margin-bottom: 18px;
-        }
+		.header {
+			margin-bottom: 18px;
+		}
 
-        .title {
-            font-size: 19px;
-            font-weight: 700;
-            color: #2a2d38;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 2px;
+		.title {
+			font-size: 19px;
+			font-weight: 700;
+			color: #2a2d38;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin-bottom: 2px;
 			text-align: center;
 			justify-content: center;
-        }
+		}
 
-        .title-icon {
-            color: #909fd5;
-        }
+		.title-icon {
+			color: #909fd5;
+		}
 
-        .input-group {
-            margin-bottom: 12px;
-        }
+		.input-group {
+			margin-bottom: 12px;
+		}
 
-        .input-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 4px;
-        }
+		.input-row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 4px;
+		}
 
-        .input-label {
-            font-size: 12px;
-            font-weight: 500;
-            color: #ffffff;
-        }
+		.input-label {
+			font-size: 12px;
+			font-weight: 500;
+			color: #ffffff;
+		}
 
-        .input-field {
-            width: 100%;
-            padding: 6px 10px;
-            font-size: 14px;
-            border: 1px solid #475569;
-            border-radius: 4px;
-            background: #ffffff;
-            color: #4e4e4e;
-            transition: all 0.15s;
-        }
+		.input-field {
+			width: 100%;
+			padding: 6px 10px;
+			font-size: 14px;
+			border: 1px solid #475569;
+			border-radius: 4px;
+			background: #ffffff;
+			color: #4e4e4e;
+			transition: all 0.15s;
+		}
 
-        .input-field:focus {
-            outline: none;
-            border-color: #60a5fa;
-            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
-        }
+		.input-field:focus {
+			outline: none;
+			border-color: #60a5fa;
+			box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+		}
 
-        .unit {
-            font-size: 10.5px;
-            color: #ffffff;
-        }
+		.unit {
+			font-size: 10.5px;
+			color: #ffffff;
+		}
 
-        .btn {
-            width: 100%;
-            padding: 8px;
-            background: #388aff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.15s;
-            margin-top: 4px;
-            margin-bottom: 16px;
-        }
+		.unit select {
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			appearance: none;
+			background: #909fd5;
+			border: 1px solid #475569;
+			color: #2a2d38;
+			font-size: 10.5px;
+			font-weight: 500;
+			cursor: pointer;
+			padding: 4px 28px 4px 8px;
+			border-radius: 4px;
+			min-width: 90px;
+			background-repeat: no-repeat;
+			background-position: right 8px center;
+			background-size: 12px;
+		}
 
-        .btn:hover {
-            background: #3b54e7;
-        }
+		.unit select option {
+			background: #7783ae;
+			color: #ffffff;
+			padding: 8px;
+		}
 
-        .results {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid #4f5670;
-        }
+		.unit select:focus {
+			outline: none;
+			border-color: #60a5fa;
+			background-color: #a0afe5;
+		}
 
-        .progress-container {
-            margin-bottom: 12px;
-        }
+		.btn {
+			width: 100%;
+			padding: 8px;
+			background: #388aff;
+			color: white;
+			border: none;
+			border-radius: 4px;
+			font-size: 13px;
+			font-weight: 500;
+			cursor: pointer;
+			transition: all 0.15s;
+			margin-top: 4px;
+			margin-bottom: 16px;
+		}
 
-        .progress-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 4px;
-            font-size: 13px;
-        }
+		.btn:hover {
+			background: #3b54e7;
+		}
 
-        .progress-label {
-            color: #ffffff;
-        }
+		.results {
+			margin-top: 16px;
+			padding-top: 16px;
+			border-top: 1px solid #4f5670;
+		}
 
-        .progress-percent {
-            color: #ffffff;
-            font-weight: 600;
-        }
+		.progress-container {
+			margin-bottom: 12px;
+		}
 
-        .progress-bar {
-            height: 8px;
-            background: #4f5670;
-            border-radius: 1px;
-            overflow: hidden;
-        }
+		.progress-row {
+			display: flex;
+			justify-content: space-between;
+			margin-bottom: 4px;
+			font-size: 13px;
+		}
 
-        .progress-fill {
-            height: 100%;
-            background: #17f81e;
-            border-radius: 1px;
-            transition: width 0.2s;
+		.progress-label {
+			color: #ffffff;
+		}
+
+		.progress-percent {
+			color: #ffffff;
+			font-weight: 600;
+		}
+
+		.progress-bar {
+			height: 8px;
+			background: #4f5670;
+			border-radius: 1px;
+			overflow: hidden;
+		}
+
+		.progress-fill {
+			height: 100%;
+			background: #17f81e;
+			border-radius: 1px;
+			transition: width 0.2s;
 			width: 0%;
-        }
+		}
 
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-            font-size: 12px;
-            border-bottom: 1px solid #475569;
-        }
+		.result-row {
+			display: flex;
+			justify-content: space-between;
+			padding: 5px 0;
+			font-size: 12px;
+			border-bottom: 1px solid #475569;
+		}
 
-        .result-row:last-child {
-            border-bottom: none;
-        }
+		.result-row:last-child {
+			border-bottom: none;
+		}
 
-        .result-label {
-            color: #ffffff;
-        }
+		.result-label {
+			color: #ffffff;
+		}
 
-        .result-value {
-            color: #ffffff;
-            font-weight: 500;
-            font-variant-numeric: tabular-nums;
-        }
-    </style>
+		.result-value {
+			color: #ffffff;
+			font-weight: 500;
+			font-variant-numeric: tabular-nums;
+		}
+	</style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <div class="title">
-                BEAST MCMC Run-Time Estimator
-            </div>
-        </div>
+	<div class="container">
+		<div class="header">
+			<div class="title">
+				BEAST MCMC Run-Time Estimator
+			</div>
+		</div>
 
-        <div class="input-group">
-            <div class="input-row">
-                <label class="input-label">Total states</label>
-                <span class="unit">in millions</span>
-            </div>
-            <input type="number" class="input-field" id="total" value="50" step="50" min="50">
-        </div>
+		<div class="input-group">
+			<div class="input-row">
+				<label class="input-label">Total states</label>
+				<select class="unit" id="totalUnit" style="
+					-webkit-appearance: none;
+					-moz-appearance: none;
+					appearance: none;
+					background: #909fd5;
+					border: 1px solid #475569;
+					color: #ffffff;
+					font-size: 10.5px;
+					font-weight: 500;
+					cursor: pointer;
+					padding: 4px 28px 4px 8px;
+					border-radius: 4px;
+					min-width: 90px;
+					background-repeat: no-repeat;
+					background-position: right 8px center;
+					background-size: 12px;
+				">
+					<option value="thousands">thousands</option>
+					<option value="millions" selected>millions</option>
+				</select>
+			</div>
+			<input type="number" class="input-field" id="total" value="50" step="50" min="50">
+		</div>
 
-        <div class="input-group">
-            <div class="input-row">
-                <label class="input-label">States processed</label>
-                <span class="unit">in millions</span>
-            </div>
-            <input type="number" class="input-field" id="processed" value="1" step="0.1" min="0">
-        </div>
+		<div class="input-group">
+			<div class="input-row">
+				<label class="input-label">States processed</label>
+				<select class="unit" id="processedUnit" style="
+					-webkit-appearance: none;
+					-moz-appearance: none;
+					appearance: none;
+					background: #909fd5;
+					border: 1px solid #475569;
+					color: #ffffff;
+					font-size: 10.5px;
+					font-weight: 500;
+					cursor: pointer;
+					padding: 4px 28px 4px 8px;
+					border-radius: 4px;
+					min-width: 90px;
+					background-repeat: no-repeat;
+					background-position: right 8px center;
+					background-size: 12px;
+				">
+					<option value="thousands">thousands</option>
+					<option value="millions" selected>millions</option>
+				</select>
+			</div>
+			<input type="number" class="input-field" id="processed" value="1" step="0.1" min="0">
+		</div>
 
-        <div class="input-group">
-            <div class="input-row">
-                <label class="input-label">Processing speed</label>
-                <span class="unit">hours/million</span>
-            </div>
-            <input type="number" class="input-field" id="speed" value="0.1" step="0.01" min="0.01">
-        </div>
+		<div class="input-group">
+			<div class="input-row">
+				<label class="input-label">Processing speed</label>
+				<span class="unit">hours/million</span>
+			</div>
+			<input type="number" class="input-field" id="speed" value="0.1" step="0.01" min="0.01">
+		</div>
 
-        <button class="btn" onclick="calculate()">Run</button>
+		<button class="btn" onclick="calculate()">Run</button>
 
-        <div class="results" id="results">
-            <div class="progress-container">
-                <div class="progress-row">
-                    <span class="progress-label">Progress</span>
-                    <span class="progress-percent" id="progressText">0.0%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressBar"></div>
-                </div>
-            </div>
+		<div class="results" id="results">
+			<div class="progress-container">
+				<div class="progress-row">
+					<span class="progress-label">Progress</span>
+					<span class="progress-percent" id="progressText">0.0%</span>
+				</div>
+				<div class="progress-bar">
+					<div class="progress-fill" id="progressBar"></div>
+				</div>
+			</div>
 
-            <div class="result-row">
-                <span class="result-label">Remaining states</span>
-                <span class="result-value" id="remaining">0.00 millions</span>
-            </div>
+			<div class="result-row">
+				<span class="result-label">Remaining states</span>
+				<span class="result-value" id="remaining">0.00 millions</span>
+			</div>
 
-            <div class="result-row">
-                <span class="result-label">Estimated time remaining</span>
-                <span class="result-value" id="daysHours">0 days and 0.00 hours</span>
-            </div>
-            
-            <div class="result-row">
-                <span class="result-label">Expected completion</span>
-                <span class="result-value" id="completion">–</span>
-            </div>
-        </div>
-    </div>
+			<div class="result-row">
+				<span class="result-label">Estimated time remaining</span>
+				<span class="result-value" id="daysHours">0 days and 0.00 hours</span>
+			</div>
+			
+			<div class="result-row">
+				<span class="result-label">Expected completion</span>
+				<span class="result-value" id="completion">–</span>
+			</div>
+		</div>
+	</div>
 
-    <script>
-        function calculate() {
-            const total = parseFloat(document.getElementById('total').value);
-            const processed = parseFloat(document.getElementById('processed').value);
-            const speed = parseFloat(document.getElementById('speed').value);
+	<script>
+		function calculate() {
+			// Pegar valores e unidades
+			const totalValue = parseFloat(document.getElementById('total').value);
+			const processedValue = parseFloat(document.getElementById('processed').value);
+			const totalUnit = document.getElementById('totalUnit').value;
+			const processedUnit = document.getElementById('processedUnit').value;
+			const speed = parseFloat(document.getElementById('speed').value);
 
-            if (isNaN(total) || isNaN(processed) || isNaN(speed)) {
-                alert('Please enter valid numbers');
-                return;
-            }
+			if (isNaN(totalValue) || isNaN(processedValue) || isNaN(speed)) {
+				alert('Please enter valid numbers');
+				return;
+			}
 
-            if (processed > total) {
-                alert('PROCESSED STATES cannot exceed TOTAL STATES');
-                return;
-            }
+			// Converter para milhões (unidade base)
+			let total = totalValue;
+			let processed = processedValue;
+			
+			if (totalUnit === 'thousands') {
+				total = totalValue / 1000;
+			}
+			
+			if (processedUnit === 'thousands') {
+				processed = processedValue / 1000;
+			}
 
-            if (speed <= 0) {
-                alert('PROCESSING SPEED must be greater than 0');
-                return;
-            }
+			if (processed > total) {
+				alert('PROCESSED STATES cannot exceed TOTAL STATES');
+				return;
+			}
 
-            const remaining = total - processed;
-            const hours = remaining * speed;
-            const days = Math.floor(hours / 24);
-            const remainHours = (hours - (days * 24)).toFixed(2);
-            const progress = ((processed / total) * 100).toFixed(1);
+			if (speed <= 0) {
+				alert('PROCESSING SPEED must be greater than 0');
+				return;
+			}
+
+			const remaining = total - processed;
+			const hours = remaining * speed;
+			const days = Math.floor(hours / 24);
+			const remainHours = (hours - (days * 24)).toFixed(2);
+			const progress = ((processed / total) * 100).toFixed(1);
 
 			const remainingText = `${remaining.toFixed(2)} millions`;
-            const timeRemainingText = `${hours.toFixed(2)} hours`;
-            const daysHoursText = `${days} days and ${remainHours} hours`;
+			const daysHoursText = `${days} days and ${remainHours} hours`;
 
-            const now = new Date();
-            const completionDate = new Date(now.getTime() + (hours * 3600000));
+			const now = new Date();
+			const completionDate = new Date(now.getTime() + (hours * 3600000));
 
 			const year = completionDate.getFullYear();
 			const month = (completionDate.getMonth() + 1).toString().padStart(2, '0');
@@ -277,18 +359,18 @@
 
 			const completionText = `${year}-${month}-${day} ${hoursStr}:${minutes}`;
 
-            document.getElementById('progressText').textContent = `${progress}%`;
-            document.getElementById('progressBar').style.width = `${progress}%`;
-            document.getElementById('remaining').textContent = remainingText;
-            document.getElementById('daysHours').textContent = daysHoursText;
-            document.getElementById('completion').textContent = completionText;
-        }
+			document.getElementById('progressText').textContent = `${progress}%`;
+			document.getElementById('progressBar').style.width = `${progress}%`;
+			document.getElementById('remaining').textContent = remainingText;
+			document.getElementById('daysHours').textContent = daysHoursText;
+			document.getElementById('completion').textContent = completionText;
+		}
 
-        document.querySelectorAll('.input-field').forEach(input => {
-            input.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') calculate();
-            });
-        });
-    </script>
+		document.querySelectorAll('.input-field').forEach(input => {
+			input.addEventListener('keypress', (e) => {
+				if (e.key === 'Enter') calculate();
+			});
+		});
+	</script>
 </body>
 </html>
