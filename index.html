@@ -13,8 +13,8 @@
 
 		body {
 			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-			background: #b6bee3;
-			color: #d1d4e4;
+			background: #81adbd;
+			color: #476e7e;
 			min-height: 100vh;
 			display: flex;
 			justify-content: center;
@@ -25,10 +25,10 @@
 		.container {
 			width: 100%;
 			max-width: 360px;
-			background: #7783ae;
+			background: #39484e;
 			border-radius: 8px;
 			padding: 20px;
-			border: 1px solid #475569;
+			border: 3px solid #c7b958;
 		}
 
 		.header {
@@ -37,8 +37,8 @@
 
 		.title {
 			font-size: 19px;
-			font-weight: 700;
-			color: #2a2d38;
+			font-weight: 300;
+			color: #ffffff;
 			display: flex;
 			align-items: center;
 			gap: 8px;
@@ -48,7 +48,7 @@
 		}
 
 		.title-icon {
-			color: #909fd5;
+			color: #c7b958;
 		}
 
 		.input-group {
@@ -64,7 +64,7 @@
 
 		.input-label {
 			font-size: 12px;
-			font-weight: 500;
+			font-weight: 300;
 			color: #ffffff;
 		}
 
@@ -72,16 +72,16 @@
 			width: 100%;
 			padding: 6px 10px;
 			font-size: 14px;
-			border: 1px solid #475569;
+			border: 1px solid #39484e;
 			border-radius: 4px;
 			background: #ffffff;
-			color: #4e4e4e;
+			color: #7aa9b8;
 			transition: all 0.15s;
 		}
 
 		.input-field:focus {
 			outline: none;
-			border-color: #60a5fa;
+			border-color: #7aa9b8;
 			box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
 		}
 
@@ -94,11 +94,11 @@
 			-webkit-appearance: none;
 			-moz-appearance: none;
 			appearance: none;
-			background: #909fd5;
-			border: 1px solid #475569;
-			color: #2a2d38;
+			background: #c7b958;
+			border: 1px solid #39484e;
+			color: #39484e;
 			font-size: 10.5px;
-			font-weight: 500;
+			font-weight: 300;
 			cursor: pointer;
 			padding: 4px 28px 4px 8px;
 			border-radius: 4px;
@@ -109,26 +109,26 @@
 		}
 
 		.unit select option {
-			background: #7783ae;
+			background: #c7b958;
 			color: #ffffff;
 			padding: 8px;
 		}
 
 		.unit select:focus {
 			outline: none;
-			border-color: #60a5fa;
-			background-color: #a0afe5;
+			border-color: #c7b958;
+			background-color: #a79b4b;
 		}
 
 		.btn {
 			width: 100%;
 			padding: 8px;
-			background: #388aff;
+			background: #c7b958;
 			color: white;
 			border: none;
 			border-radius: 4px;
 			font-size: 13px;
-			font-weight: 500;
+			font-weight: 300;
 			cursor: pointer;
 			transition: all 0.15s;
 			margin-top: 4px;
@@ -136,13 +136,13 @@
 		}
 
 		.btn:hover {
-			background: #3b54e7;
+			background: #a79b4b;
 		}
 
 		.results {
 			margin-top: 16px;
 			padding-top: 16px;
-			border-top: 1px solid #4f5670;
+			border-top: 1px solid #476e82;
 		}
 
 		.progress-container {
@@ -162,19 +162,19 @@
 
 		.progress-percent {
 			color: #ffffff;
-			font-weight: 600;
+			font-weight: 300;
 		}
 
 		.progress-bar {
 			height: 8px;
-			background: #4f5670;
+			background: #476e82;
 			border-radius: 1px;
 			overflow: hidden;
 		}
 
 		.progress-fill {
 			height: 100%;
-			background: #17f81e;
+			background: #dbcb62;
 			border-radius: 1px;
 			transition: width 0.2s;
 			width: 0%;
@@ -185,7 +185,7 @@
 			justify-content: space-between;
 			padding: 5px 0;
 			font-size: 12px;
-			border-bottom: 1px solid #475569;
+			border-bottom: 1px solid #476e82;
 		}
 
 		.result-row:last-child {
@@ -198,7 +198,7 @@
 
 		.result-value {
 			color: #ffffff;
-			font-weight: 500;
+			font-weight: 300;
 			font-variant-numeric: tabular-nums;
 		}
 	</style>
@@ -218,11 +218,11 @@
 					-webkit-appearance: none;
 					-moz-appearance: none;
 					appearance: none;
-					background: #909fd5;
-					border: 1px solid #475569;
+					background: #476e7e;
+					border: 1px solid #39484e;
 					color: #ffffff;
 					font-size: 10.5px;
-					font-weight: 500;
+					font-weight: 300;
 					cursor: pointer;
 					padding: 4px 28px 4px 8px;
 					border-radius: 4px;
@@ -245,11 +245,11 @@
 					-webkit-appearance: none;
 					-moz-appearance: none;
 					appearance: none;
-					background: #909fd5;
-					border: 1px solid #475569;
+					background: #476e7e;
+					border: 1px solid #39484e;
 					color: #ffffff;
 					font-size: 10.5px;
-					font-weight: 500;
+					font-weight: 300;
 					cursor: pointer;
 					padding: 4px 28px 4px 8px;
 					border-radius: 4px;
